@@ -1,0 +1,41 @@
+BEGIN MainProgram
+
+    // 1. Declare stack variables
+    DECLARE val1, val2, val3 AS INTEGER
+    
+    // 2. Declare pointer variables
+    DECLARE ptr1, ptr2, ptr3 AS POINTER TO INTEGER
+
+    // 3. Get user input
+    PRINT "Enter three integer values: "
+    READ val1, val2, val3
+
+    PRINT "Variables on Stack: ", val1, val2, val3
+
+    // 4. Dynamic Memory Allocation (Heap)
+    ALLOCATE NEW INTEGER IN MEMORY AND ASSIGN TO ptr1
+    ALLOCATE NEW INTEGER IN MEMORY AND ASSIGN TO ptr2
+    ALLOCATE NEW INTEGER IN MEMORY AND ASSIGN TO ptr3
+
+    // Copy values from stack variables into the dynamic memory addresses
+    DEREFERENCE(ptr1) = val1
+    DEREFERENCE(ptr2) = val2
+    DEREFERENCE(ptr3) = val3
+
+    // 5. Display contents of dynamic memory
+    PRINT "Values stored in Heap via pointers: "
+    PRINT DEREFERENCE(ptr1)
+    PRINT DEREFERENCE(ptr2)
+    PRINT DEREFERENCE(ptr3)
+
+    // 6. Memory Management (Deallocation)
+    DEALLOCATE MEMORY AT ptr1
+    DEALLOCATE MEMORY AT ptr2
+    DEALLOCATE MEMORY AT ptr3
+
+    // Nullify pointers to ensure safety
+    ptr1 = NULL
+    ptr2 = NULL
+    ptr3 = NULL
+
+END MainProgram
